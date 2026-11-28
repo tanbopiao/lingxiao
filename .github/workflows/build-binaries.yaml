@@ -32,8 +32,6 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 20
-    - name: Setup npm
-      run: sudo npm i -g npm@7
     - name: Install build deps
       run: npm install
     - name: Run prebuild script
@@ -190,8 +188,6 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: 20
-    - name: Setup npm
-      run: sudo npm i -g npm@7
     - name: npm install
       run: npm install
     - name: npm build
