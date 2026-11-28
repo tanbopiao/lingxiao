@@ -31,7 +31,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20
+        node-version: 18 # node-gyp 7.1.2 mutates process.config, frozen in node >= 20.12
     - name: Install build deps
       run: npm install
     - name: Run prebuild script
@@ -148,7 +148,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20.11.1 # >=20.12 breaks .cmd spawn (EINVAL) in npm scripts on windows
+        node-version: 18 # node-gyp 7.1.2 mutates process.config, frozen in node >= 20.12
     - name: npm install
       run: npm install
     - name: npm build
@@ -185,7 +185,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 20
+        node-version: 18 # node-gyp 7.1.2 mutates process.config, frozen in node >= 20.12
     - name: npm install
       run: npm install
     - name: npm build
