@@ -148,7 +148,7 @@ jobs:
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
-        node-version: 18.20.8 # 20.x headers break node-gyp configure (openssl_fips); 18.20+ spawn EINVAL only affects windows
+        node-version: 18.19.1 # 18.20+ spawn EINVAL for .cmd shims on windows; 20.x headers break node-gyp configure (openssl_fips)
     - name: npm install
       run: npm install
     - name: npm build
