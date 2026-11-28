@@ -50,5 +50,8 @@
   },
   "optionalDependencies": {
     "osx-temperature-sensor": "1.0.7"
+  },
+  "overrides": {
+    "nan": "^2.18.0"
   }
 }
