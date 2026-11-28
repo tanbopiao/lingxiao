@@ -194,8 +194,8 @@ jobs:
         node-version: 18.20.8 # 20.x headers break node-gyp configure (openssl_fips); 18.20+ spawn EINVAL only affects windows
     - name: npm install
       run: npm install
-    - name: Provide /usr/bin/python (electron-builder dmg step needs it; macos images ship only python3)
-      run: sudo ln -sf "$(which python3)" /usr/bin/python
+    - name: Use electron-builder 23 (its dmg build does not need /usr/bin/python, removed on newer macos images; scoped here to keep node14 docker jobs on v22)
+      run: npm install --no-save electron-builder@23.6.0
     - name: npm build
       run: npm run build-darwin
       env:
