@@ -43,7 +43,7 @@ jobs:
         # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
         ./node_modules/.bin/electron-builder install-app-deps || true
         # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
-        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i 's/openssl_fips != ""/"" != ""/g' {} +
 
     - name: Build for x64 / ia32
       run: ./node_modules/.bin/electron-builder build -l --x64 --ia32
@@ -167,7 +167,7 @@ jobs:
         # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
         ./node_modules/.bin/electron-builder install-app-deps || true
         # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
-        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i 's/openssl_fips != ""/"" != ""/g' {} +
 
     - name: npm build
       run: npm run build-windows
@@ -213,7 +213,7 @@ jobs:
         # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
         ./node_modules/.bin/electron-builder install-app-deps || true
         # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
-        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i 's/openssl_fips != ""/"" != ""/g' {} +
 
     - name: npm build
       run: npm run build-darwin
