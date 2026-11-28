@@ -36,6 +36,15 @@ jobs:
       run: npm install
     - name: Run prebuild script
       run: npm run prebuild-linux
+    - name: Patch Electron 12 headers for modern node-gyp
+      shell: bash
+      run: |
+        # First pass downloads Electron headers and fails at configure:
+        # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
+        ./node_modules/.bin/electron-builder install-app-deps || true
+        # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+
     - name: Build for x64 / ia32
       run: ./node_modules/.bin/electron-builder build -l --x64 --ia32
       env:
@@ -151,6 +160,15 @@ jobs:
         node-version: 18.19.1 # 18.20+ spawn EINVAL for .cmd shims on windows; 20.x headers break node-gyp configure (openssl_fips)
     - name: npm install
       run: npm install
+    - name: Patch Electron 12 headers for modern node-gyp
+      shell: bash
+      run: |
+        # First pass downloads Electron headers and fails at configure:
+        # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
+        ./node_modules/.bin/electron-builder install-app-deps || true
+        # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+
     - name: npm build
       run: npm run build-windows
       env:
@@ -188,6 +206,15 @@ jobs:
         node-version: 18.20.8 # 20.x headers break node-gyp configure (openssl_fips); 18.20+ spawn EINVAL only affects windows
     - name: npm install
       run: npm install
+    - name: Patch Electron 12 headers for modern node-gyp
+      shell: bash
+      run: |
+        # First pass downloads Electron headers and fails at configure:
+        # Electron 12 common.gypi references openssl_fips, which modern gyp no longer defines.
+        ./node_modules/.bin/electron-builder install-app-deps || true
+        # Apply the upstream fix (atom/node 9c27152): replace the condition with a literal
+        find "$HOME/.electron-gyp" -name common.gypi -exec sed -i "s/\['openssl_fips != \"\"', {/['\"\" != \"\'", {/" {} +
+
     - name: npm build
       run: npm run build-darwin
       env:
