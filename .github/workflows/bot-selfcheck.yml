@@ -1,0 +1,28 @@
+name: Triage Bot Daily Selftest
+
+on:
+  schedule:
+    # 21:07 UTC = 05:07 Beijing, off-peak daily health check
+    - cron: "7 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run model chain selftest
+        env:
+          AGNES_KEY: ${{ secrets.AGNES_KEY }}
+          XING41_API_KEY: ${{ secrets.XING41_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python .github/bot/triage.py --selftest

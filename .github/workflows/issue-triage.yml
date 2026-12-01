@@ -20,6 +20,7 @@ jobs:
       - name: Run shadow triage
         env:
           AGNES_KEY: ${{ secrets.AGNES_KEY }}
+          XING41_API_KEY: ${{ secrets.XING41_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
